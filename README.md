@@ -10,4 +10,4 @@ All text lives in `build.py`. After editing, regenerate the HTML:
 python build.py
 ```
 
-Styles: `assets/style.css`. Images are currently loaded from lbm-vn.vn.
+Styles: `assets/style.css`. Images are stored in `assets/img` (copied from lbm-vn.vn, resized and compressed).

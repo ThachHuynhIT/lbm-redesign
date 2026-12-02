@@ -8,7 +8,8 @@ from pathlib import Path
 from html import escape
 
 ROOT = Path(__file__).parent
-UP = "https://lbm-vn.vn/wp-content/uploads/"
+def up():
+    return asset("assets/img/")
 OFFICIAL = "https://lbm-vn.vn/"
 
 PAGES = ["home", "about", "products", "projects", "shareholders", "contact"]
@@ -211,7 +212,7 @@ def layout(page, title, desc, body):
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
 <link rel="alternate" hreflang="{other}" href="{href(page, other)}">
-<link rel="icon" href="https://lbm-vn.vn/wp-content/uploads/2023/11/logo-LBM.png">
+<link rel="icon" href="{up()}2023/11/logo-LBM.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
@@ -222,7 +223,7 @@ def layout(page, title, desc, body):
 <header class="top">
   <div class="wrap">
     <a class="brand" href="{href('home')}">
-      <img src="{UP}2023/11/logo-LBM.png" alt="LBM">
+      <img src="{up()}2023/11/logo-LBM.png" alt="LBM">
       <span>LBM<small>{t('Khoáng sản & VLXD Lâm Đồng', 'Lam Dong Minerals &amp; Building Materials')}</small></span>
     </a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -242,7 +243,7 @@ def layout(page, title, desc, body):
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="brand" href="{href('home')}"><img src="{UP}2023/11/logo-LBM.png" alt="LBM"><span>LBM</span></a>
+        <a class="brand" href="{href('home')}"><img src="{up()}2023/11/logo-LBM.png" alt="LBM"><span>LBM</span></a>
         <p style="margin-top:16px">{t('Công ty Cổ phần Khoáng sản và Vật liệu xây dựng Lâm Đồng', 'Lam Dong Minerals and Building Materials Joint Stock Company')}</p>
         <p>{t('Mã cổ phiếu: LBM (HOSE)', 'Ticker: LBM (HOSE)')}</p>
       </div>
@@ -296,27 +297,27 @@ def home():
         for k in order)
 
     prods = [
-        ("concrete", "Spbetong.png", t("Mác bê tông M100 đến M800 (kG/cm², tiêu chuẩn Việt Nam) và C10 đến C80 (MPa, tiêu chuẩn Mỹ); dịch vụ bơm bê tông.",
+        ("concrete", "Spbetong.webp", t("Mác bê tông M100 đến M800 (kG/cm², tiêu chuẩn Việt Nam) và C10 đến C80 (MPa, tiêu chuẩn Mỹ); dịch vụ bơm bê tông.",
                                        "Compressive strength M100 to M800 (kG/cm², Vietnam standard) and C10 to C80 (MPa, US standard), with pumping service.")),
-        ("brick", "SPgach.png", t("Kích thước tiêu chuẩn, màu sắc đẹp, chịu lực cao, độ thấm nước thấp.",
+        ("brick", "SPgach.webp", t("Kích thước tiêu chuẩn, màu sắc đẹp, chịu lực cao, độ thấm nước thấp.",
                                   "Precise shape and size, even color, high durability and low water permeability.")),
-        ("stone", "SPda.png", t("Nhiều chủng loại, phù hợp với nhiều mục đích sử dụng.",
+        ("stone", "SPda.webp", t("Nhiều chủng loại, phù hợp với nhiều mục đích sử dụng.",
                                 "A full range of sizes and types for concrete, roads and foundations.")),
-        ("kaolin", "Spcaolanh.png", t("Phục vụ ngành gốm sứ, gạch men, sơn nước trong nước và xuất khẩu.",
+        ("kaolin", "Spcaolanh.webp", t("Phục vụ ngành gốm sứ, gạch men, sơn nước trong nước và xuất khẩu.",
                                       "For ceramic bodies, glazes and paint filler, for local and export markets.")),
-        ("bentonite", "2019/08/San-pham-copy-460x400.png", t("Chất lượng cao, ổn định cho nông nghiệp, công nghiệp, luyện kim, môi trường.",
+        ("bentonite", "2019/08/San-pham-copy-460x400.webp", t("Chất lượng cao, ổn định cho nông nghiệp, công nghiệp, luyện kim, môi trường.",
                                                                "High, stable quality for agriculture, metallurgy and environmental uses.")),
-        ("refractory", "SPsu.png", t("Dùng trong luyện kim, sản xuất xi măng, thủy tinh, gốm sứ.",
+        ("refractory", "SPsu.webp", t("Dùng trong luyện kim, sản xuất xi măng, thủy tinh, gốm sứ.",
                                      "For metallurgy, cement and glass production, and the ceramics industry.")),
     ]
     colour = {i: c for i, c, _, _ in LINES}
     prod_html = "".join(
         f'<a class="prod" href="{href("products", anchor="#" + k)}" style="--c:var({colour[k]})">'
-        f'<div class="img"><img src="{UP}{img if "/" in img else "2018/11/" + img}" alt="{names[k]}" loading="lazy"></div>'
+        f'<div class="img"><img src="{up()}{img if "/" in img else "2018/11/" + img}" alt="{names[k]}" loading="lazy"></div>'
         f'<div class="txt"><h3>{names[k]}</h3><p>{txt}</p></div></a>' for k, img, txt in prods)
 
     mosaic = "".join(
-        f'<figure><img src="{UP}2018/11/{p[8]}" alt="" loading="lazy"><figcaption>{t(p[0], p[1])}</figcaption></figure>'
+        f'<figure><img src="{up()}2018/11/{p[8]}" alt="" loading="lazy"><figcaption>{t(p[0], p[1])}</figcaption></figure>'
         for p in HOME_PROJECTS[:10])
 
     reasons = [
@@ -334,7 +335,7 @@ def home():
                     "Ready-mixed concrete, tuynel brick, crushed stone, kaolin, bentonite and refractory ceramics from Lam Dong, Vietnam. Hotline 1800 6199."), f"""
 <section class="hero">
   <div class="wrap">
-    <div>
+    <div class="hero-copy">
       <h1>{t('Vật liệu xây dựng từ cao nguyên Lâm Đồng', 'Building materials from the Lam Dong highlands')}</h1>
       <p class="lead">{t('LBM cung cấp bê tông thương phẩm, gạch tuynel, đá xây dựng, vật liệu chịu lửa, cao lanh và bentonite trên khắp Việt Nam, đồng hành cùng khách hàng gần 30 năm.',
                          'LBM supplies ready-mixed concrete, tuynel brick, crushed stone, refractory ceramics, kaolin and bentonite across Vietnam, with more than 20 years of serving builders and industry.')}</p>
@@ -379,7 +380,7 @@ def home():
 
 <section class="mist">
   <div class="wrap why-grid">
-    <figure><img src="{UP}2018/11/P1000700_result.jpg" alt="{t('Công nhân tại xí nghiệp bê tông LBM', 'Worker at an LBM concrete plant')}" loading="lazy"></figure>
+    <figure><img src="{up()}2018/11/P1000700_result.jpg" alt="{t('Công nhân tại xí nghiệp bê tông LBM', 'Worker at an LBM concrete plant')}" loading="lazy"></figure>
     <div>
       <h2 style="margin-bottom:40px">{t('Vì sao chọn LBM', 'Why builders choose LBM')}</h2>
       <ul class="rows">{reasons_html}</ul>
@@ -456,7 +457,7 @@ def about():
       <dl class="record">{rec}</dl>
     </div>
     <div>
-      <div class="photo"><img src="{UP}2018/11/Hinh-VP-chinh-600x400.jpg" alt="{t('Trụ sở chính LBM tại Đà Lạt', 'LBM head office in Da Lat')}" loading="lazy"></div>
+      <div class="photo"><img src="{up()}2018/11/Hinh-VP-chinh-600x400.jpg" alt="{t('Trụ sở chính LBM tại Đà Lạt', 'LBM head office in Da Lat')}" loading="lazy"></div>
       <p class="lead" style="margin-top:28px">{t('Các dòng sứ chịu nhiệt, cao lanh, bentonite đã tạo chỗ đứng vững chắc cho thương hiệu LBM tại thị trường trong nước và quốc tế, đặc biệt là Hàn Quốc, Nhật Bản, Tây Ban Nha, Áo, Thái Lan, Indonesia.',
                                                     'Refractory ceramics, kaolin and bentonite have given the LBM brand a solid position at home and abroad, especially in South Korea, Japan, Spain, Austria, Thailand and Indonesia.')}</p>
     </div>
@@ -487,7 +488,7 @@ def about():
 
 <section class="mist">
   <div class="wrap logo-meaning">
-    <img src="{UP}2023/11/logo-LBM.png" alt="{t('Logo LBM', 'LBM logo')}">
+    <img src="{up()}2023/11/logo-LBM.png" alt="{t('Logo LBM', 'LBM logo')}">
     <div>
       <h2 style="margin-bottom:24px">{t('Ý nghĩa logo', 'What our logo means')}</h2>
       <p class="lead" style="margin-bottom:28px">{t('Sự nhiệt huyết, tận tâm (xanh dương nhạt) trên nền tảng vững chắc, tin cậy (đỏ), cùng trí tuệ và sự trường tồn (xanh lá).',
@@ -517,10 +518,10 @@ def products():
     data = {
         "concrete": (t("Bê tông tươi sản xuất tại các trạm trộn của LBM ở Đà Lạt, Đức Trọng, Di Linh, Bảo Lộc và khu vực Đắk Nông cũ, kèm đội xe vận chuyển và bơm bê tông.",
                        "Produced at LBM batching plants in Da Lat, Duc Trong, Di Linh, Bao Loc and the former Dak Nong area, with our own delivery and pump trucks."),
-                     [("Spbetong.png", t("Bê tông thương phẩm", "Ready-mixed concrete"),
+                     [("Spbetong.webp", t("Bê tông thương phẩm", "Ready-mixed concrete"),
                        t("Mác M100 đến M800 (kG/cm², TCVN) và C10 đến C80 (MPa, tiêu chuẩn Mỹ). Có dịch vụ bơm bê tông.", "Grades M100 to M800 (kG/cm², Vietnam standard) and C10 to C80 (MPa, US standard). Pumping service available."), cat["build"], True)]),
         "brick": (t("Gạch tuynel từ Xí nghiệp Thạnh Mỹ và Công ty Gạch Hiệp Thành.", "Tuynel brick from the Thanh My enterprise and Hiep Thanh Brick Co."),
-                  [("Gach-tuynen-509x400.png", t("Gạch tuynel 2, 4, 6 lỗ", "2, 4 and 6-hole tuynel bricks"),
+                  [("Gach-tuynen-509x400.webp", t("Gạch tuynel 2, 4, 6 lỗ", "2, 4 and 6-hole tuynel bricks"),
                     t("Kích thước chính xác, màu sắc đẹp, chịu lực cao và độ thấm nước thấp.", "Precise shape and size, even color, high strength and low water permeability."), cat["build"], False)]),
         "stone": (t("Đá khai thác từ các mỏ của LBM tại Lâm Đồng.", "Quarried at LBM’s own sites in Lam Dong."),
                   [("da_moi.jpeg", t("Đá xây dựng", "Construction stone"),
@@ -546,7 +547,7 @@ def products():
     for i, c, v, e in LINES:
         intro, items = data[i]
         cards = "".join(
-            f'<article class="item"><img src="{UP}2018/11/{img}" alt="{escape(n)}" loading="lazy"'
+            f'<article class="item"><img src="{up()}2018/11/{img}" alt="{escape(n)}" loading="lazy"'
             f'{" style=\"object-fit:contain;background:#fff;padding:16px\"" if contain else ""}>'
             f'<div><h3>{n}</h3><p>{d}</p><a href="{link}">{more}</a></div></article>'
             for img, n, d, link, contain in items)
@@ -569,7 +570,7 @@ def products():
 def projects():
     cards = ""
     for p in PROJECTS:
-        img = f'<img src="{UP}2018/11/{p[8]}" alt="" loading="lazy">' if p[8] else ""
+        img = f'<img src="{up()}2018/11/{p[8]}" alt="" loading="lazy">' if p[8] else ""
         contractor = f"<dt>{t('Thi công', 'Contractor')}</dt><dd>{p[4]}</dd>" if p[4] else ""
         cards += f"""<article class="pcard">{img}<div class="body">
   <h3>{t(p[0], p[1])}</h3>
