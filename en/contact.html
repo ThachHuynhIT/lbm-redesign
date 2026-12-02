@@ -47,8 +47,33 @@
       <a class="num" href="tel:18006199">1800 6199</a>
       <p>Free ordering hotline</p>
       <p style="margin-top:20px">Tel: <a href="tel:+842633554022">0263 3 554 022</a><br>Fax: 0263 3 830 142<br>Email: <a href="mailto:lbm@lbm-vn.vn">lbm@lbm-vn.vn</a><br>Fanpage: <a href="https://www.facebook.com/LBMcompany">facebook.com/LBMcompany</a></p>
-      <div class="cta" style="margin-top:28px"><a class="btn solid" href="mailto:lbm@lbm-vn.vn">Email us for a quotation</a></div>
     </address>
+    <form class="form" id="form" novalidate data-endpoint="" data-email="lbm@lbm-vn.vn"
+      data-ok="Sent. LBM will get back to you soon."
+      data-mail="Your email app has opened with your request. Press Send there to finish."
+      data-fail="Couldn’t send. Check your connection and try again, or call 1800 6199."
+      data-subject="Quote request from website">
+  <h2>Request a quotation</h2>
+  <p class="form-note">Leave your details and our sales team will call you back. Fields marked * are required.</p>
+  <div class="field"><label for="f-name">Full name *</label>
+    <input id="f-name" name="name" autocomplete="name" required data-msg="Enter your name."></div>
+  <div class="field-row">
+    <div class="field"><label for="f-phone">Phone *</label>
+      <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+ .()-]{9,}" data-msg="Enter a phone number with at least 9 digits."></div>
+    <div class="field"><label for="f-email">Email</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" data-msg="Enter an email like name@company.com."></div>
+  </div>
+  <div class="field"><label for="f-product">Product</label>
+    <select id="f-product" name="product"><option value="">Choose a product</option><option value="concrete">Ready-mixed concrete</option><option value="brick">Tuynel brick</option><option value="stone">Construction stone</option><option value="kaolin">Kaolin</option><option value="bentonite">Bentonite</option><option value="refractory">Refractory materials</option><option value="other">Other</option></select></div>
+  <div class="field"><label for="f-msg">Message *</label>
+    <textarea id="f-msg" name="message" rows="5" required placeholder="e.g. 40 m³ of M300 concrete delivered to Da Lat on 15 Dec" data-msg="Tell us what you need."></textarea></div>
+  <button class="btn solid" type="submit">Send request</button>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>
+  </div>
+</section>
+<section class="map-band">
+  <div class="wrap">
     <iframe class="map" title="Map of LBM head office" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
       src="https://www.google.com/maps?q=87+Ph%C3%B9+%C4%90%E1%BB%95ng+Thi%C3%AAn+V%C6%B0%C6%A1ng,+%C4%90%C3%A0+L%E1%BA%A1t&output=embed"></iframe>
   </div>
@@ -88,6 +113,10 @@
     <p class="legal">© LBM · Design preview</p>
   </div>
 </footer>
+<nav class="mbar" aria-label="Quick contact">
+  <a class="mbar-call" href="tel:18006199">Call 1800 6199</a>
+  <a class="mbar-quote" href="contact.html#form">Get a quote</a>
+</nav>
 <script src="../assets/main.js"></script>
 </body>
 </html>

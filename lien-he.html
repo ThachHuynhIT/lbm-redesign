@@ -47,8 +47,33 @@
       <a class="num" href="tel:18006199">1800 6199</a>
       <p>Tổng đài đặt hàng miễn phí</p>
       <p style="margin-top:20px">Điện thoại: <a href="tel:+842633554022">0263 3 554 022</a><br>Fax: 0263 3 830 142<br>Email: <a href="mailto:lbm@lbm-vn.vn">lbm@lbm-vn.vn</a><br>Fanpage: <a href="https://www.facebook.com/LBMcompany">facebook.com/LBMcompany</a></p>
-      <div class="cta" style="margin-top:28px"><a class="btn solid" href="mailto:lbm@lbm-vn.vn">Gửi email yêu cầu báo giá</a></div>
     </address>
+    <form class="form" id="form" novalidate data-endpoint="" data-email="lbm@lbm-vn.vn"
+      data-ok="Đã gửi. LBM sẽ liên hệ lại với bạn sớm."
+      data-mail="Ứng dụng email của bạn đã mở với nội dung yêu cầu. Bấm Gửi trong ứng dụng email để hoàn tất."
+      data-fail="Chưa gửi được. Kiểm tra kết nối mạng rồi thử lại, hoặc gọi 1800 6199."
+      data-subject="Yêu cầu báo giá từ website">
+  <h2>Gửi yêu cầu báo giá</h2>
+  <p class="form-note">Để lại thông tin, bộ phận kinh doanh sẽ gọi lại cho bạn. Ô có dấu * là bắt buộc.</p>
+  <div class="field"><label for="f-name">Họ và tên *</label>
+    <input id="f-name" name="name" autocomplete="name" required data-msg="Nhập họ và tên của bạn."></div>
+  <div class="field-row">
+    <div class="field"><label for="f-phone">Số điện thoại *</label>
+      <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+ .()-]{9,}" data-msg="Nhập số điện thoại, ít nhất 9 chữ số."></div>
+    <div class="field"><label for="f-email">Email</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" data-msg="Email chưa đúng định dạng, ví dụ ten@congty.vn."></div>
+  </div>
+  <div class="field"><label for="f-product">Sản phẩm quan tâm</label>
+    <select id="f-product" name="product"><option value="">Chọn sản phẩm</option><option value="concrete">Bê tông thương phẩm</option><option value="brick">Gạch tuynel</option><option value="stone">Đá xây dựng</option><option value="kaolin">Cao lanh</option><option value="bentonite">Bentonite</option><option value="refractory">Vật liệu chịu lửa</option><option value="other">Khác</option></select></div>
+  <div class="field"><label for="f-msg">Nội dung *</label>
+    <textarea id="f-msg" name="message" rows="5" required placeholder="Ví dụ: cần 40 m³ bê tông M300 giao tại Đà Lạt ngày 15/12" data-msg="Cho LBM biết bạn cần gì."></textarea></div>
+  <button class="btn solid" type="submit">Gửi yêu cầu</button>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>
+  </div>
+</section>
+<section class="map-band">
+  <div class="wrap">
     <iframe class="map" title="Bản đồ trụ sở LBM" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
       src="https://www.google.com/maps?q=87+Ph%C3%B9+%C4%90%E1%BB%95ng+Thi%C3%AAn+V%C6%B0%C6%A1ng,+%C4%90%C3%A0+L%E1%BA%A1t&output=embed"></iframe>
   </div>
@@ -88,6 +113,10 @@
     <p class="legal">© LBM · Bản thiết kế mẫu</p>
   </div>
 </footer>
+<nav class="mbar" aria-label="Liên hệ nhanh">
+  <a class="mbar-call" href="tel:18006199">Gọi 1800 6199</a>
+  <a class="mbar-quote" href="lien-he.html#form">Yêu cầu báo giá</a>
+</nav>
 <script src="assets/main.js"></script>
 </body>
 </html>

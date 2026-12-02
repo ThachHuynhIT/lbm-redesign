@@ -11,6 +11,11 @@ ROOT = Path(__file__).parent
 def up():
     return asset("assets/img/")
 OFFICIAL = "https://lbm-vn.vn/"
+# Contact form: leave empty to open the visitor's email app (mailto).
+# To receive submissions directly, create a free form on formspree.io (or similar)
+# and paste its endpoint here, e.g. "https://formspree.io/f/abcdwxyz", then run build.py.
+FORM_ENDPOINT = ""
+FORM_EMAIL = "lbm@lbm-vn.vn"
 
 PAGES = ["home", "about", "products", "projects", "shareholders", "contact"]
 SLUG = {
@@ -266,6 +271,10 @@ def layout(page, title, desc, body):
     <p class="legal">© LBM · {t('Bản thiết kế mẫu', 'Design preview')}</p>
   </div>
 </footer>
+<nav class="mbar" aria-label="{t('Liên hệ nhanh', 'Quick contact')}">
+  <a class="mbar-call" href="tel:18006199">{t('Gọi', 'Call')} 1800 6199</a>
+  <a class="mbar-quote" href="{href('contact')}#form">{t('Yêu cầu báo giá', 'Get a quote')}</a>
+</nav>
 <script src="{asset('assets/main.js')}"></script>
 </body>
 </html>
@@ -546,14 +555,15 @@ def products():
     blocks = ""
     for i, c, v, e in LINES:
         intro, items = data[i]
+        quote = t("Yêu cầu báo giá", "Request a quote")
         cards = "".join(
-            f'<article class="item"><img src="{up()}2018/11/{img}" alt="{escape(n)}" loading="lazy"'
-            f'{" style=\"object-fit:contain;background:#fff;padding:16px\"" if contain else ""}>'
-            f'<div><h3>{n}</h3><p>{d}</p><a href="{link}">{more}</a></div></article>'
+            f'<article class="item{" contain" if contain else ""}"><img src="{up()}2018/11/{img}" alt="{escape(n)}" loading="lazy">'
+            f'<div><h3>{n}</h3><p>{d}</p><div class="item-links"><a class="btn solid sm" href="{href("contact")}?sp={i}#form">{quote}</a>'
+            f'<a href="{link}">{more}</a></div></div></article>'
             for img, n, d, link, contain in items)
         blocks += f"""<div class="line" id="{i}" style="--c:var({c})"><div class="wrap">
   <div class="line-head"><h2>{t(v, e)}</h2><p class="lead">{intro}</p></div>
-  <div class="items">{cards}</div>
+  <div class="items{" solo" if len(items) == 1 else ""}">{cards}</div>
 </div></div>"""
     return layout("products", t("Sản phẩm – LBM", "Products – LBM"),
                   t("Bê tông thương phẩm, gạch tuynel, đá xây dựng, cao lanh, bentonite và vật liệu chịu lửa của LBM.", "LBM ready-mixed concrete, tuynel brick, construction stone, kaolin, bentonite and refractories."), f"""
@@ -625,6 +635,32 @@ def shareholders():
 """)
 
 
+def contact_form():
+    opts = "".join(f'<option value="{i}">{t(v, e)}</option>' for i, _, v, e in LINES)
+    return f"""<form class="form" id="form" novalidate data-endpoint="{FORM_ENDPOINT}" data-email="{FORM_EMAIL}"
+      data-ok="{t('Đã gửi. LBM sẽ liên hệ lại với bạn sớm.', 'Sent. LBM will get back to you soon.')}"
+      data-mail="{t('Ứng dụng email của bạn đã mở với nội dung yêu cầu. Bấm Gửi trong ứng dụng email để hoàn tất.', 'Your email app has opened with your request. Press Send there to finish.')}"
+      data-fail="{t('Chưa gửi được. Kiểm tra kết nối mạng rồi thử lại, hoặc gọi 1800 6199.', 'Couldn’t send. Check your connection and try again, or call 1800 6199.')}"
+      data-subject="{t('Yêu cầu báo giá từ website', 'Quote request from website')}">
+  <h2>{t('Gửi yêu cầu báo giá', 'Request a quotation')}</h2>
+  <p class="form-note">{t('Để lại thông tin, bộ phận kinh doanh sẽ gọi lại cho bạn. Ô có dấu * là bắt buộc.', 'Leave your details and our sales team will call you back. Fields marked * are required.')}</p>
+  <div class="field"><label for="f-name">{t('Họ và tên', 'Full name')} *</label>
+    <input id="f-name" name="name" autocomplete="name" required data-msg="{t('Nhập họ và tên của bạn.', 'Enter your name.')}"></div>
+  <div class="field-row">
+    <div class="field"><label for="f-phone">{t('Số điện thoại', 'Phone')} *</label>
+      <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+ .()-]{{9,}}" data-msg="{t('Nhập số điện thoại, ít nhất 9 chữ số.', 'Enter a phone number with at least 9 digits.')}"></div>
+    <div class="field"><label for="f-email">Email</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" data-msg="{t('Email chưa đúng định dạng, ví dụ ten@congty.vn.', 'Enter an email like name@company.com.')}"></div>
+  </div>
+  <div class="field"><label for="f-product">{t('Sản phẩm quan tâm', 'Product')}</label>
+    <select id="f-product" name="product"><option value="">{t('Chọn sản phẩm', 'Choose a product')}</option>{opts}<option value="other">{t('Khác', 'Other')}</option></select></div>
+  <div class="field"><label for="f-msg">{t('Nội dung', 'Message')} *</label>
+    <textarea id="f-msg" name="message" rows="5" required placeholder="{t('Ví dụ: cần 40 m³ bê tông M300 giao tại Đà Lạt ngày 15/12', 'e.g. 40 m³ of M300 concrete delivered to Da Lat on 15 Dec')}" data-msg="{t('Cho LBM biết bạn cần gì.', 'Tell us what you need.')}"></textarea></div>
+  <button class="btn solid" type="submit">{t('Gửi yêu cầu', 'Send request')}</button>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>"""
+
+
 def contact():
     units = ""
     for hv, he, items in UNITS:
@@ -647,8 +683,12 @@ def contact():
       <a class="num" href="tel:18006199">1800 6199</a>
       <p>{t('Tổng đài đặt hàng miễn phí', 'Free ordering hotline')}</p>
       <p style="margin-top:20px">{t('Điện thoại', 'Tel')}: <a href="tel:+842633554022">0263 3 554 022</a><br>Fax: 0263 3 830 142<br>Email: <a href="mailto:lbm@lbm-vn.vn">lbm@lbm-vn.vn</a><br>Fanpage: <a href="https://www.facebook.com/LBMcompany">facebook.com/LBMcompany</a></p>
-      <div class="cta" style="margin-top:28px"><a class="btn solid" href="mailto:lbm@lbm-vn.vn">{t('Gửi email yêu cầu báo giá', 'Email us for a quotation')}</a></div>
     </address>
+    {contact_form()}
+  </div>
+</section>
+<section class="map-band">
+  <div class="wrap">
     <iframe class="map" title="{t('Bản đồ trụ sở LBM', 'Map of LBM head office')}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
       src="https://www.google.com/maps?q=87+Ph%C3%B9+%C4%90%E1%BB%95ng+Thi%C3%AAn+V%C6%B0%C6%A1ng,+%C4%90%C3%A0+L%E1%BA%A1t&output=embed"></iframe>
   </div>

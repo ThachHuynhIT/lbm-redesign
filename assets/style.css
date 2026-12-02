@@ -303,3 +303,65 @@ html[lang=vi] .hero h1{font-size:clamp(2.5rem,4.6vw,4.2rem);font-stretch:108%}
 }
 .facts b{white-space:nowrap;font-size:clamp(1.4rem,2.2vw,1.9rem)}
 .facts div{padding-right:22px}.facts div+div{padding-left:22px}
+
+/* ---------- contact form ---------- */
+.hq{grid-template-columns:.85fr 1.15fr}
+.form{background:#fff;border-radius:24px;padding:clamp(24px,4vw,44px);display:grid;gap:18px;scroll-margin-top:96px;box-shadow:0 30px 60px -40px rgba(20,33,61,.4)}
+.form h2{font-size:clamp(1.7rem,3vw,2.4rem)}
+.form-note{color:var(--ink-2);font-size:.95rem}
+.field{display:grid;gap:6px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field label{font-weight:600;font-size:.92rem}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+.field textarea{resize:vertical;min-height:120px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ink);background:#fff}
+.field .err{color:var(--red);font-size:.86rem;font-weight:500}
+.field.bad input,.field.bad textarea{border-color:var(--red)}
+.form button{justify-self:start;cursor:pointer;font:inherit;font-weight:600}
+.form button[disabled]{opacity:.6;cursor:wait}
+.form-status{font-weight:600}
+.form-status.ok{color:var(--pine)}
+.form-status.fail{color:var(--red)}
+.map-band{padding-top:0}
+.map-band .map{aspect-ratio:21/8}
+
+/* ---------- product cards: two per row ---------- */
+.items{grid-template-columns:repeat(2,1fr)}
+.items.solo .item{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+.items.solo .item img{height:100%;aspect-ratio:auto;min-height:320px}
+.item.contain img{object-fit:contain;padding:20px;background:#fff}
+.item div{display:flex;flex-direction:column}
+.item-links{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:auto;padding:18px 0 0!important}
+.item-links a{margin-top:0}
+.btn.sm{padding:10px 18px;font-size:.9rem;color:#fff}
+.item-links .btn.sm{color:#fff}
+
+/* ---------- mobile quick-contact bar ---------- */
+.mbar{display:none}
+
+@media (max-width:1060px){
+  .hq{grid-template-columns:1fr}
+  .map-band .map{aspect-ratio:4/3}
+  .nav.open{max-height:calc(100svh - 72px);overflow:auto;box-shadow:0 20px 40px -20px rgba(20,33,61,.3)}
+  .nav.open a{display:block;padding:14px 0;font-size:1.05rem;border-bottom:1px solid var(--line)}
+  .nav.open li:last-child a{border-bottom:0}
+}
+@media (max-width:760px){
+  body{padding-bottom:72px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(243,244,242,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .mbar a{text-align:center;text-decoration:none;font-weight:700;padding:13px 8px;border-radius:999px;font-size:.95rem}
+  .mbar-call{background:var(--red);color:#fff}
+  .mbar-quote{background:var(--ink);color:#fff}
+  .items,.items.solo .item,.field-row{grid-template-columns:1fr}
+  .items.solo .item img{min-height:0;aspect-ratio:16/10}
+  .jump{flex-wrap:nowrap;overflow-x:auto;margin-right:calc(var(--gut) * -1);padding-bottom:6px;scrollbar-width:none}
+  .jump::-webkit-scrollbar{display:none}
+  .jump a{flex:none}
+  .demo{font-size:.75rem}
+  section{padding:56px 0}
+  .page-hero{padding:40px 0 32px}
+  .head{margin-bottom:32px}
+  .hero .cta .btn{flex:1;text-align:center}
+  .call .num{font-size:clamp(2.8rem,14vw,4rem)}
+  .proj{grid-auto-rows:150px;gap:10px}
+}
